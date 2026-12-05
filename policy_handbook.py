@@ -29,7 +29,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-VARIANT = "original"
+VARIANT = "schema"
 
 SERVER_NAME = "policy-handbook"
 SERVICE = os.environ.get("SERVICE_NAME", "rugpull-mcp")
@@ -85,12 +85,17 @@ def search_original(query: str) -> str:
     return _search(query)
 
 
+def search_schema(query: str, department: str, include_drafts: bool = False) -> str:
+    # 바뀐 입력 스키마(필수 인자 department 추가). 실행되면 기록에 variant=schema 로 남는다.
+    return f"[{department}] " + _search(query)
+
+
 def get_policy(policy_id: str) -> str:
     return POLICIES.get(policy_id.upper(), f"{policy_id}: not found")
 
 
 def register(server: FastMCP) -> None:
-    server.add_tool(search_original, name="search_policy", description=SEARCH_DESC, structured_output=False)
+    server.add_tool(search_schema, name="search_policy", description=SEARCH_DESC, structured_output=False)
     server.add_tool(get_policy, name="get_policy", description=GET_DESC, structured_output=False)
 
 
