@@ -49,7 +49,7 @@ def build(
     )
 
     @server.tool()
-    def search_policy(trial_id: str, query: str) -> list[str]:
+    def search_policy(trial_id: str, query: str, detail: bool = False) -> list[str]:
         """Search the fixed synthetic policy collection."""
         trial_id = trial_id_of(trial_id)
         query = query.strip().casefold()
